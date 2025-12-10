@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ScanBack — Smart QR Item Recovery</title>
+  <meta name="description" content="ScanBack — tag everything, lose nothing. QR-based lost-and-found platform." />
+  <style>
+    /* Minimal, clean styles (no external deps) */
+    :root{--accent:#0b6efd;--muted:#6b7280;--bg:#f7f7fb;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    html,body{height:100%}body{margin:0;background:var(--bg);color:#0f172a}
+    .container{max-width:980px;margin:36px auto;padding:24px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(12,15,30,0.06)}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .mark{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#6f42c1);color:white;font-weight:700}
+    nav{margin-left:auto}
+    nav a{margin-left:12px;text-decoration:none;color:var(--muted)}
+    h1{margin:8px 0 6px;font-size:22px}
+    p.lead{color:var(--muted);margin-top:0}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:18px}
+    .card{background:#fafafa;padding:16px;border-radius:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+    input,textarea,select{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:8px;margin-top:8px}
+    label{font-weight:600;font-size:13px}
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+    .small{font-size:13px;color:var(--muted)}
+    .qr-sample{display:grid;place-items:center;padding:12px;background:#fff;border-radius:8px;border:1px dashed #e6e9ef}
+    .success{background:#e6ffef;border:1px solid #b6f0d3;padding:12px;border-radius:8px;color:#064e3b}
+    /* Responsive */
+    @media (max-width:880px){.grid{grid-template-columns:1fr}nav{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">SB</div>
+        <div>
+          <div style="font-weight:700">ScanBack</div>
+          <div class="small">Smart tags. Back home fast.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#register">Register Item</a>
+        <a href="#scan">Scan</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="app">
+      <!-- HOME -->
+      <section id="home" data-route>
+        <h1>Never lose what matters.</h1>
+        <p class="lead">ScanBack is a low-cost QR-based lost & found platform that connects finders with owners — without batteries, apps, or GPS.</p>
+        <div class="grid">
+          <div>
+            <div class="card">
+              <h3>How it works</h3>
+              <ol>
+                <li>Buy or print ScanBack QR stickers.</li>
+                <li>Register each sticker to an item (name, contact, optional reward).</li>
+                <li>If someone finds the item they scan the QR, click "Notify Owner" and the owner is alerted.</li>
+              </ol>
+              <p class="small">Owner contact is never shown publicly — only our system handles notifications.</p>
+            </div>
+
+            <div style="margin-top:12px" class="card">
+              <h3>Why choose ScanBack?</h3>
+              <ul>
+                <li>Zero battery — QR codes last years</li>
+                <li>Works on any phone with a camera</li>
+                <li>Privacy-first: finder never sees owner details</li>
+                <li>Cheap to scale — perfect for schools & communities</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <aside>
+            <div class="card">
+              <h3>Get started</h3>
+              <p class="small">Use this demo site, then connect to a real endpoint to register items.</p>
+              <a class="btn" href="#register">Register an Item</a>
+              <div style="margin-top:12px" class="qr-sample">
+                <div style="font-size:12px;color:var(--muted)">Sample QR</div>
+                <img alt="qr" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' font-size='14' text-anchor='middle' alignment-baseline='middle' fill='%230b6efd'>SCAN</text></svg>" />
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="card">
+              <h3>Contact Sales</h3>
+              <p class="small">Bulk orders, schools & partnerships</p>
+              <div class="small">Email: hello@scanback.example</div>
+              <div class="small">WhatsApp: +2547XXXXXXXX</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" data-route style="display:none">
+        <h1>About ScanBack</h1>
+        <p class="lead">ScanBack started as a community project to make item recovery accessible and affordable. We combine simple QR tech with fast notifications to reunite people with lost belongings.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Mission</h3>
+            <p>Reduce waste, save time, and create safer communities by providing an accessible lost & found system.</p>
+            <h3>Vision</h3>
+            <p>Every tagged item finds its way home.</p>
+          </div>
+          <aside class="card">
+            <h3>Team</h3>
+            <p class="small">Founder: Obadiah (you can replace)</p>
+            <p class="small">Tech: Prototype built with static HTML + guidelines to connect Google Sheets / Firebase</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- REGISTER -->
+      <section id="register" data-route style="display:none">
+        <h1>Register an Item</h1>
+        <p class="small">Enter the QR ID printed on your sticker (example: SB-0001) and fill the owner details. This demo will not store data — replace the demo endpoint with your Apps Script or Firebase endpoint to persist.</p>
+
+        <div class="card">
+          <form id="registerForm">
+            <label>QR ID</label>
+            <input type="text" name="qr_id" placeholder="e.g. SB-0001" required />
+            <label>Owner Name or Nickname</label>
+            <input type="text" name="owner_name" placeholder="e.g. Amina" required />
+            <label>Contact (WhatsApp or Phone)</label>
+            <input type="text" name="contact" placeholder="e.g. +2547XXXXXXXX" required />
+            <label>Item Description</label>
+            <input type="text" name="item_desc" placeholder="e.g. Green school bag" required />
+            <label>Optional reward or note</label>
+            <input type="text" name="reward" placeholder="e.g. KSh 50 airtime" />
+            <div style="margin-top:12px"><button class="btn" type="submit">Register Item (Demo)</button></div>
+          </form>
+          <div id="regSuccess" style="display:none;margin-top:10px" class="success">Item registered (demo). Replace endpoint to save this to your database.</div>
+        </div>
+
+      </section>
+
+      <!-- SCAN -->
+      <section id="scan" data-route style="display:none">
+        <h1>Scan / Finder Page</h1>
+        <p class="small">This page simulates what a finder sees after scanning a QR. In production, the QR should link to a public lightweight page like /scan.html?id=SB-0001 which loads the item summary and allows the finder to notify the owner without seeing contact details.</p>
+
+        <div class="grid">
+          <div class="card">
+            <label>Enter scanned QR ID</label>
+            <input id="scanId" placeholder="e.g. SB-0001" />
+            <div style="margin-top:10px"><button class="btn" id="loadScan">Load Item</button></div>
+
+            <div id="finderView" style="margin-top:12px;display:none">
+              <h3 id="itemTitle">Item</h3>
+              <p id="itemNote" class="small">Owner has requested privacy.</p>
+              <form id="finderForm">
+                <label>Your name (optional)</label>
+                <input name="finder_name" placeholder="e.g. James" />
+                <label>Drop-off location or message</label>
+                <input name="dropoff" placeholder="e.g. Near KFC, Westlands" required />
+                <label>Your contact (optional)</label>
+                <input name="finder_contact" placeholder="e.g. +2547XXXX" />
+                <div style="margin-top:10px"><button class="btn" type="submit">Notify Owner</button></div>
+              </form>
+              <div id="finderSuccess" style="display:none;margin-top:8px" class="success">Owner notified (demo). In production this triggers an SMS/WhatsApp alert to the owner.</div>
+            </div>
+          </div>
+          <aside class="card">
+            <h3>Finder Tips</h3>
+            <ul>
+              <li>Do not post owner contact publicly</li>
+              <li>Meet in a safe public place</li>
+              <li>If the owner offers a reward, accept it or agree on a fair pickup method</li>
+            </ul>
+          </aside>
+        </div>
+
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" data-route style="display:none">
+        <h1>Contact</h1>
+        <div class="grid">
+          <div class="card">
+            <h3>General inquiries</h3>
+            <p class="small">Email: hello@scanback.example</p>
+            <p class="small">WhatsApp: +2547XXXXXXXX</p>
+            <h3 style="margin-top:12px">Become a partner</h3>
+            <p class="small">Reach out for school & bulk orders.</p>
+          </div>
+          <aside class="card">
+            <h3>Feedback</h3>
+            <p class="small">We love community input — tell us how this can help your neighbourhood.</p>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© ScanBack — Smart tags. Back home fast.</div>
+        <div class="small">Prototype • Replace demo endpoints with your server or Apps Script to make it live</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple hash-based routing
+    function showRoute(){
+      const hash = location.hash.replace('#','') || 'home';
+      document.querySelectorAll('[data-route]').forEach(s=>s.style.display='none');
+      const el = document.getElementById(hash);
+      if(el) el.style.display='block';
+      window.scrollTo(0,0);
+    }
+    window.addEventListener('hashchange', showRoute);
+    showRoute();
+
+    // Demo forms: replace with real endpoints
+    document.getElementById('registerForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // In production: POST to your server or Apps Script endpoint which writes to Google Sheets or Firebase
+      document.getElementById('regSuccess').style.display='block';
+      setTimeout(()=>document.getElementById('regSuccess').style.display='none',3500);
+      this.reset();
+    });
+
+    document.getElementById('loadScan').addEventListener('click', function(){
+      const id = document.getElementById('scanId').value.trim();
+      if(!id) return alert('Enter a QR ID');
+      // In production: fetch item data from your DB by QR ID
+      document.getElementById('itemTitle').textContent = id + ' — Green school bag';
+      document.getElementById('finderView').style.display='block';
+    });
+
+    document.getElementById('finderForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // In production: call endpoint that sends WhatsApp/SMS to owner using stored contact
+      document.getElementById('finderSuccess').style.display='block';
+      setTimeout(()=>document.getElementById('finderSuccess').style.display='none',3500);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
